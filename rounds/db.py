@@ -1,6 +1,8 @@
 import os
-from dotenv import load_dotenv
+
 import psycopg
+from dotenv import load_dotenv
+
 
 def get_connection():
     load_dotenv()

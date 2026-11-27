@@ -1,9 +1,7 @@
 from pypdf import PdfReader
-from rounds.cleaning import clean_pages, find_abbreviations
-from rounds.chunking import build_chunks, filter_page_range, is_reference_sentence, split_document, is_quality_sentence, split_long_sentence
-from sentence_transformers import SentenceTransformer
 
-from rounds.embedding import embed_texts, load_model
+from rounds.cleaning import clean_pages, find_abbreviations
+from rounds.embedding import load_model
 
 model = load_model()
 reader = PdfReader("data/atlas_vol1.pdf")

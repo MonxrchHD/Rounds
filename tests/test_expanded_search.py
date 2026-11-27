@@ -1,4 +1,3 @@
-import pytest
 from rounds.cleaning import find_abbreviations
 
 

@@ -1,5 +1,5 @@
 
-from rounds.cleaning import find_abbreviations, expand_abbreviations
+from rounds.cleaning import expand_abbreviations, find_abbreviations
 
 ABBREVIATIONS = {
     "CWS": "cotton-wool spots",

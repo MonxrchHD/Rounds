@@ -1,8 +1,9 @@
 import anthropic
+from dotenv import load_dotenv
+
 from rounds.db import get_connection
 from rounds.embedding import load_model
-from rounds.tutor import tutor_turn, OPENING_MESSAGE
-from dotenv import load_dotenv
+from rounds.tutor import OPENING_MESSAGE, tutor_turn
 
 load_dotenv()
 client = anthropic.Anthropic()
@@ -11,7 +12,7 @@ FIRST_QUESTION = "What is the earliest hallmark lesion of diabetic retinopathy, 
 history = [{"role": "user", "content": OPENING_MESSAGE},
            {"role": "assistant", "content": FIRST_QUESTION}]
 embed_model = load_model()
-print(f"bot:", FIRST_QUESTION)
+print("bot:", FIRST_QUESTION)
 with get_connection() as conn:
 
     while True:

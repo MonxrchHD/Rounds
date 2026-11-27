@@ -1,9 +1,8 @@
 import pytest
 
-from rounds.search import fuse_rankings
 from rounds.db import get_connection
 from rounds.evaluation import pages_overlap
-from rounds.search import chunks_for_pages
+from rounds.search import chunks_for_pages, fuse_rankings
 
 # Fake rows: (chunk_id, filler, original_score)
 # Only the id (first value) and the last value matter to fuse_rankings.

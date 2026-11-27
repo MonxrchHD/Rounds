@@ -1,11 +1,13 @@
 import json
+from pathlib import Path
+
 import anthropic
 from dotenv import load_dotenv
+
 from rounds.db import get_connection
 from rounds.embedding import load_model
 from rounds.search import chunks_for_pages, hybrid_search
-from rounds.tutor import generate_reply, OPENING_MESSAGE
-from pathlib import Path
+from rounds.tutor import OPENING_MESSAGE, generate_reply
 
 RUN_NAME = "2026-11-08_prompt-v3"
 RUNS_DIR = Path("evals/runs")

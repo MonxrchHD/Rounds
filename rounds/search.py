@@ -1,6 +1,8 @@
 
-from pgvector.psycopg import register_vector
 import re
+
+from pgvector.psycopg import register_vector
+
 
 def search(conn, model, question, k = 5):
     register_vector(conn)

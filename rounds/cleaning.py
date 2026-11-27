@@ -87,7 +87,7 @@ def find_abbreviations(text):
 def expand_abbreviations(text, abbreviations):
     if not abbreviations:
         return text
-    pattern = r"\b(" + "|".join(re.escape(abbr) for abbr in abbreviations.keys()) + r")\b"
+    pattern = r"\b(" + "|".join(re.escape(abbr) for abbr in abbreviations) + r")\b"
 
     def replace_abbr(match):
         abbr = match.group(1)

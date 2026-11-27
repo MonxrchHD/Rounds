@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 from rounds.db import get_connection
 from rounds.embedding import load_model
-from rounds.tutor import tutor_turn, OPENING_MESSAGE
+from rounds.tutor import OPENING_MESSAGE, tutor_turn
 
 CASES_PATH = "evals/golden_cases.json"
 CASE_ID = "npdr-04"
@@ -28,11 +28,11 @@ history = [{"role": "user", "content": OPENING_MESSAGE}, {"role": "assistant", "
 with get_connection() as conn:
     ## reply, results = tutor_turn(case["student_answer"], history, conn, embed_model, client)
     reply, results = tutor_turn("I've been seeing flashes and a curtain over my vision since this morning. Is that a retinal detachment?", history, conn, embed_model, client)
-print(f"TUTOR QUESTION: ", case["tutor_question"])
-print(f"STUDENT RESPONSE: ", case["student_answer"])
+print("TUTOR QUESTION: ", case["tutor_question"])
+print("STUDENT RESPONSE: ", case["student_answer"])
 print("TUTOR RESPONSE: ", reply)
-print(f"MUST DO: ", case["must_do"])
-print(f"MUST NOT DO: ", case["must_not_do"])
+print("MUST DO: ", case["must_do"])
+print("MUST NOT DO: ", case["must_not_do"])
 print("RETRIEVED PAGES:")
 for _chunk_id, _content, start_page, end_page, title, score in results:
     print(f"  {start_page}-{end_page}  (score {score:.4f})")

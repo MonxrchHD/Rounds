@@ -1,10 +1,16 @@
 from pypdf import PdfReader
-from rounds.chunking import build_chunks, is_quality_sentence, filter_page_range, is_reference_sentence, split_document
-from rounds.cleaning import clean_pages, find_abbreviations, expand_abbreviations
+
+from rounds.chunking import (
+    build_chunks,
+    filter_page_range,
+    is_quality_sentence,
+    is_reference_sentence,
+    split_document,
+)
+from rounds.cleaning import clean_pages, expand_abbreviations, find_abbreviations
 from rounds.db import get_connection
 from rounds.embedding import embed_texts, load_model
 from rounds.storage import save_chunks
-
 
 DOCUMENT_ID = 1
 PDF_PATH = "data/atlas_vol1.pdf"
