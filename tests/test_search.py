@@ -1,7 +1,5 @@
 import pytest
 
-from rounds.db import get_connection
-from rounds.evaluation import pages_overlap
 from rounds.search import chunks_for_pages, fuse_rankings
 
 # Fake rows: (chunk_id, filler, original_score)
@@ -35,21 +33,21 @@ def test_every_chunk_appears_once():
     assert len(ids) == len(set(ids))
     assert set(ids) == {30, 12, 9, 41, 7, 8, 22, 0}
 
-def test_chunks_for_pages_returns_overlapping_chunks():
-    with get_connection() as conn:
-        results = chunks_for_pages(conn, 17, 17)
-    assert results
-    for _chunk_id, _content, start_page, end_page, _title, _score in results:
-        assert pages_overlap(start_page, end_page, 17, 17)
+def our_rows(rows, title):
+    return [row for row in rows if row[4] == title]
 
 
-def test_chunks_for_pages_outside_ingested_range_is_empty():
-    with get_connection() as conn:
-        results = chunks_for_pages(conn, 1, 5)
-    assert results == []
+def test_chunks_for_pages_returns_only_overlapping_chunks(sample_chunks, test_title):
+    rows = our_rows(chunks_for_pages(sample_chunks, 17, 18), test_title)
+    contents = [row[1] for row in rows]
+    assert contents == ["Spans the start", "Inside the range", "Spans the end"]
 
 
-def test_chunks_for_pages_rows_have_six_fields():
-    with get_connection() as conn:
-        results = chunks_for_pages(conn, 17, 17)
-    assert all(len(row) == 6 for row in results)
+def test_chunks_for_pages_with_no_overlap_is_empty(sample_chunks, test_title):
+    assert our_rows(chunks_for_pages(sample_chunks, 30, 40), test_title) == []
+
+
+def test_chunks_for_pages_rows_have_six_fields(sample_chunks, test_title):
+    rows = our_rows(chunks_for_pages(sample_chunks, 17, 18), test_title)
+    assert rows
+    assert all(len(row) == 6 for row in rows)

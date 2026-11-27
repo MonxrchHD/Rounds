@@ -1,0 +1,53 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg18-trixie
+        env:
+          POSTGRES_USER: student
+          POSTGRES_PASSWORD: ci-password
+          POSTGRES_DB: rounds
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U student"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      ROUNDS_DB_HOST: localhost
+      ROUNDS_DB_PORT: "5432"
+      ROUNDS_DB_NAME: rounds
+      ROUNDS_DB_USERNAME: student
+      ROUNDS_DB_PASSWORD: ci-password
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install ruff
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Apply schema
+        run: psql -h localhost -U student -d rounds -f db/schema.sql
+        env:
+          PGPASSWORD: ci-password
+
+      - name: Run tests
+        run: python -m pytest
