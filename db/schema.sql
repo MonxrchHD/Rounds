@@ -24,8 +24,6 @@ CREATE TABLE IF NOT EXISTS chunks (
     start_page_number INTEGER,
     embedding vector(384) NOT NULL,
     end_page_number INTEGER,
+    search_text TEXT,
     UNIQUE (document_id, chunk_index)
-    search_text TEXT
 );
-ALTER TABLE chunks
-ADD COLUMN search_text TEXT;
