@@ -18,12 +18,9 @@ def test_title():
 
 
 @pytest.fixture
-def sample_chunks(db_conn, test_title):
+def sample_chunks(db_conn, sample_document):
     register_vector(db_conn)
-    document_id = db_conn.execute(
-        "INSERT INTO documents (title, source_type, status) VALUES (%s, %s, %s) RETURNING id",
-        (test_title, "paste", "ready"),
-    ).fetchone()[0]
+    document_id = sample_document
 
     zero_embedding = np.zeros(384)
     rows = [
@@ -39,3 +36,11 @@ def sample_chunks(db_conn, test_title):
         rows,
     )
     return db_conn
+
+@pytest.fixture
+def sample_document(db_conn, test_title):
+    document_id = db_conn.execute(
+        "INSERT INTO documents (title, source_type, status) VALUES (%s, %s, %s) RETURNING id",
+        (test_title, "paste", "ready"),
+    ).fetchone()[0]
+    return document_id
