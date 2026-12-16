@@ -1,5 +1,6 @@
 from rounds.sessions import create_session, load_history, save_turn
 
+
 def test_create_session(db_conn, sample_document):
     session_id = create_session(db_conn, sample_document)
     assert isinstance(session_id, int)
