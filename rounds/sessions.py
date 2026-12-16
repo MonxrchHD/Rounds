@@ -1,8 +1,13 @@
-def create_session(conn, document_id):
-    return conn.execute(
+from rounds.tutor import OPENING_MESSAGE
+
+
+def create_session(conn, document_id, first_question):
+    session_id = conn.execute(
         "INSERT INTO sessions (document_id) VALUES (%s) RETURNING id",
         (document_id,),
     ).fetchone()[0]
+    save_turn(conn, session_id, OPENING_MESSAGE, first_question)
+    return session_id
 
 
 def load_history(conn, session_id):
