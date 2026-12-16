@@ -10,8 +10,12 @@ model = load_model()
 
 def show(label, results):
     print(f"=== {label} ===")
-    for rank, (chunk_id, content, start_page, end_page, title, score) in enumerate(results, start=1):
-        print(f"{rank}. pages {start_page}-{end_page} | score {score:.4f} | {content[:100]}")
+    for rank, (chunk_id, content, start_page, end_page, title, score) in enumerate(
+        results, start=1
+    ):
+        print(
+            f"{rank}. pages {start_page}-{end_page} | score {score:.4f} | {content[:100]}"
+        )
     print()
 
 

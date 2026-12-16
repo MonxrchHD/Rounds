@@ -1,33 +1,41 @@
 from contextlib import asynccontextmanager
-from typing import Literal
 
 import anthropic
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from rounds.db import get_connection
 from rounds.embedding import load_model
+from rounds.sessions import create_session, load_history, save_turn
 from rounds.tutor import tutor_turn
 
 
-class SingleMessage(BaseModel):
-    role: Literal["user", "assistant"]
-    content: str
+class StartSessionRequest(BaseModel):
+    document_id: int
+    tutor_first_question: str
+
+
+class StartSessionResponse(BaseModel):
+    session_id: int
+
 
 class TutorRequest(BaseModel):
     user_message: str
-    history: list[SingleMessage]
+
 
 class SourcePages(BaseModel):
     start_page: int
     end_page: int
 
+
 class TutorResponse(BaseModel):
     reply: str
     pages: list[SourcePages]
 
+
 resources = {}
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -35,17 +43,27 @@ async def lifespan(app: FastAPI):
     resources["embedding_model"] = load_model()
     resources["client"] = anthropic.Anthropic()
     yield
-    resources.clear()                                 # runs once, at shutdown
+    resources.clear()  # runs once, at shutdown
 
 
 app = FastAPI(lifespan=lifespan)
 
 
-@app.post("/turn", response_model=TutorResponse)
-def turn(request: TutorRequest):
-    history = [message.model_dump() for message in request.history]
-
+@app.post("/sessions", response_model=StartSessionResponse)
+def start_session(request: StartSessionRequest):
     with get_connection() as conn:
+        session_id = create_session(
+            conn, request.document_id, request.tutor_first_question
+        )
+    return StartSessionResponse(session_id=session_id)
+
+
+@app.post("/sessions/{session_id}/turns", response_model=TutorResponse)
+def turn(session_id: int, request: TutorRequest):
+    with get_connection() as conn:
+        history = load_history(conn, session_id)
+        if not history:
+            raise HTTPException(status_code=404, detail="Session not found")
         reply, results = tutor_turn(
             request.user_message,
             history,
@@ -53,7 +71,7 @@ def turn(request: TutorRequest):
             resources["embedding_model"],
             resources["client"],
         )
-
+        save_turn(conn, session_id, request.user_message, reply)
     pages = [
         SourcePages(start_page=start_page, end_page=end_page)
         for _chunk_id, _content, start_page, end_page, _title, _score in results

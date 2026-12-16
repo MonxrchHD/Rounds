@@ -1,4 +1,3 @@
-
 from rounds.cleaning import expand_abbreviations, find_abbreviations
 
 ABBREVIATIONS = {
@@ -44,15 +43,19 @@ def test_expands_next_to_punctuation():
 def test_empty_dictionary_returns_text_unchanged():
     text = "the so-called CWS were present"
     assert expand_abbreviations(text, {}) == text
+
+
 def test_find_abbreviation_with_punctuation():
     text = "The patient had diabetic retinopathy, (DR) which was severe."
     result = find_abbreviations(text)
     assert result == {"DR": "diabetic retinopathy"}
 
+
 def test_find_abbreviation_on_new_page():
     text = "The patient had diabetic\nretinopathy (DR) was diagnosed."
     result = find_abbreviations(text)
     assert result == {"DR": "diabetic retinopathy"}
+
 
 def test_definition_followed_by_period():
     text = "The patient had diabetic retinopathy. (DR) was diagnosed."

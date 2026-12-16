@@ -7,5 +7,6 @@ def load_model():
     model = SentenceTransformer(MODEL_NAME)
     return model
 
+
 def embed_texts(texts, model):
     return model.encode(texts, show_progress_bar=True)

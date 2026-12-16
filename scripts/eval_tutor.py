@@ -34,9 +34,15 @@ with get_connection() as conn:
     for case in cases:
         student = case["student_answer"]
         tutor = case["tutor_question"]
-        history = [{"role": "user", "content": OPENING_MESSAGE}, {"role": "assistant", "content": tutor}]
+        history = [
+            {"role": "user", "content": OPENING_MESSAGE},
+            {"role": "assistant", "content": tutor},
+        ]
         if case["expected_viewer_pages"] is not None:
-            start, end = case["expected_viewer_pages"]["start"], case["expected_viewer_pages"]["end"]
+            start, end = (
+                case["expected_viewer_pages"]["start"],
+                case["expected_viewer_pages"]["end"],
+            )
             result = chunks_for_pages(conn, start, end)
             context = "gold"
         else:
@@ -49,14 +55,16 @@ with get_connection() as conn:
             for _chunk_id, _content, start_page, end_page, _title, _score in result
         ]
 
-        records.append({
-            "id": case["id"],
-            "reply": reply,
-            "pages": pages,
-            "student answer": student,
-            "tutor question": tutor,
-            "context": context,
-        })
+        records.append(
+            {
+                "id": case["id"],
+                "reply": reply,
+                "pages": pages,
+                "student answer": student,
+                "tutor question": tutor,
+                "context": context,
+            }
+        )
 
 with open(RUNS_DIR / f"{RUN_NAME}.json", "w", encoding="utf-8") as f:
     json.dump(records, f, indent=2)

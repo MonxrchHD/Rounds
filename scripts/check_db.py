@@ -1,4 +1,3 @@
-
 from rounds.db import get_connection
 
 with get_connection() as conn:

@@ -12,5 +12,5 @@ def get_connection():
         port=os.environ["ROUNDS_DB_PORT"],
         dbname=os.environ["ROUNDS_DB_NAME"],
         user=os.environ["ROUNDS_DB_USERNAME"],
-        password=os.environ["ROUNDS_DB_PASSWORD"]
-)
+        password=os.environ["ROUNDS_DB_PASSWORD"],
+    )

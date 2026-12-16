@@ -9,12 +9,13 @@ load_dotenv()
 client = anthropic.Anthropic()
 
 FIRST_QUESTION = "What is the earliest hallmark lesion of diabetic retinopathy, and what goes wrong in the capillary to produce it?"
-history = [{"role": "user", "content": OPENING_MESSAGE},
-           {"role": "assistant", "content": FIRST_QUESTION}]
+history = [
+    {"role": "user", "content": OPENING_MESSAGE},
+    {"role": "assistant", "content": FIRST_QUESTION},
+]
 embed_model = load_model()
 print("bot:", FIRST_QUESTION)
 with get_connection() as conn:
-
     while True:
         text = input("You: ").strip()
         if text == "":

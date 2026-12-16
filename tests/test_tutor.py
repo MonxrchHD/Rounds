@@ -20,7 +20,9 @@ def test_extract_text_without_thinking_block():
 
 
 def test_extract_text_joins_multiple_text_blocks():
-    response = SimpleNamespace(content=[block("text", "One"), block("thinking"), block("text", "Two")])
+    response = SimpleNamespace(
+        content=[block("text", "One"), block("thinking"), block("text", "Two")]
+    )
     assert extract_text(response) == "One\n\nTwo"
 
 
@@ -28,6 +30,7 @@ def test_extract_text_no_text_block_raises():
     response = SimpleNamespace(content=[block("thinking")])
     with pytest.raises(ValueError):
         extract_text(response)
+
 
 from rounds.tutor import build_messages
 
@@ -46,5 +49,8 @@ def test_build_messages_appends_user_turn_without_changing_history():
     assert len(messages) == 3
     assert messages[-1]["role"] == "user"
     assert '<source title="Title 1" pages="17">' in messages[-1]["content"]
-    assert "<student_message>\nMaybe the axons swell?\n</student_message>" in messages[-1]["content"]
+    assert (
+        "<student_message>\nMaybe the axons swell?\n</student_message>"
+        in messages[-1]["content"]
+    )
     assert len(history) == 2

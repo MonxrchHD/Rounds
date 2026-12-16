@@ -15,9 +15,12 @@ def load_system_prompt():
 def format_sources(results):
     blocks = []
     for _chunk_id, content, start_page, end_page, title, _rrf_score in results:
-        page_range = f"{start_page}-{end_page}" if start_page != end_page else f"{start_page}"
+        page_range = (
+            f"{start_page}-{end_page}" if start_page != end_page else f"{start_page}"
+        )
         blocks.append(
-            f'<source title="{title}" pages="{page_range}">\n{content}\n</source>')
+            f'<source title="{title}" pages="{page_range}">\n{content}\n</source>'
+        )
     return "\n\n".join(blocks)
 
 
@@ -41,14 +44,17 @@ def generate_reply(student_message, history, results, client):
         model=MODEL,
         max_tokens=MAX_TOKENS,
         system=load_system_prompt(),
-        messages= messages,
+        messages=messages,
     )
     return extract_text(response)
 
+
 def build_messages(history, student_message, results):
-    content = "\n\n".join([
-        format_sources(results),
-        f"<student_message>\n{student_message}\n</student_message>",
-    ])
-    new_messages = {"role": "user", "content": content }
+    content = "\n\n".join(
+        [
+            format_sources(results),
+            f"<student_message>\n{student_message}\n</student_message>",
+        ]
+    )
+    new_messages = {"role": "user", "content": content}
     return history + [new_messages]

@@ -24,8 +24,10 @@ def find_repeated_lines(lines, min_repeats=HEADER_MIN_REPEATS):
     repeated = {line for line, count in counts.items() if count >= min_repeats}
     return repeated
 
+
 def normalize_line(line):
     return re.sub(r"\d", "", line).strip()
+
 
 def remove_repeated_lines(page_texts, repeated):
     cleaned_texts = []
@@ -38,6 +40,7 @@ def remove_repeated_lines(page_texts, repeated):
         cleaned_texts.append("\n".join(lines))
     return cleaned_texts
 
+
 def collapse_spaces(text):
     return re.sub(r" +", " ", text).strip()
 
@@ -49,6 +52,7 @@ def build_vocabulary(page_texts):
 
     return words
 
+
 def rejoin_hyphenated_words(text, vocab):
     def replace_hyphenated(match):
         first = match.group(1)
@@ -56,9 +60,11 @@ def rejoin_hyphenated_words(text, vocab):
         joined = first + second
         if joined.lower() in vocab:
             return joined
-        else: 
+        else:
             return first + "-" + second
+
     return re.sub(r"([A-Za-z]+)-\n([A-Za-z]+)", replace_hyphenated, text)
+
 
 def clean_pages(page_texts):
     headers, footers = edge_lines(page_texts)
@@ -74,15 +80,18 @@ def find_abbreviations(text):
     abbreviations = {}
     for match in re.finditer(r"\(([A-Z]{2,})\)", text):
         abbr = match.group(1)
-        before = text[:match.start()]
+        before = text[: match.start()]
         stripped_before = before.rstrip()
         word_matches = list(re.finditer(r"[^\s,;-]+", stripped_before))
-        expansion = word_matches[-len(abbr):]
+        expansion = word_matches[-len(abbr) :]
         compare = "".join(word.group()[0].upper() for word in expansion)
         if compare == abbr:
-            original = re.sub(r"\s+", " ", stripped_before[expansion[0].start():expansion[-1].end()]).rstrip(".,:;")
+            original = re.sub(
+                r"\s+", " ", stripped_before[expansion[0].start() : expansion[-1].end()]
+            ).rstrip(".,:;")
             abbreviations[abbr] = original.strip()
     return abbreviations
+
 
 def expand_abbreviations(text, abbreviations):
     if not abbreviations:
@@ -94,4 +103,3 @@ def expand_abbreviations(text, abbreviations):
         return f"{abbr} ({abbreviations[abbr]})"
 
     return re.sub(pattern, replace_abbr, text)
-

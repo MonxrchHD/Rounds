@@ -3,6 +3,7 @@ from rounds.tutor import OPENING_MESSAGE
 
 FIRST_QUESTION = "What is the hallmark lesion of diabetic retinopathy?"
 
+
 def test_create_session(db_conn, sample_document):
     session_id = create_session(db_conn, sample_document, first_question=FIRST_QUESTION)
     assert isinstance(session_id, int)
@@ -12,7 +13,7 @@ def test_create_session(db_conn, sample_document):
     ).fetchone()
     assert result is not None
     assert result[0] == sample_document
-     
+
 
 def test_load_history_and_save_turn(db_conn, sample_document):
     # Create a session
@@ -27,10 +28,11 @@ def test_load_history_and_save_turn(db_conn, sample_document):
     history = load_history(db_conn, session_id)
     assert history == [
         {"role": "user", "content": OPENING_MESSAGE},
-{"role": "assistant", "content": FIRST_QUESTION},
+        {"role": "assistant", "content": FIRST_QUESTION},
         {"role": "user", "content": user_message},
         {"role": "assistant", "content": tutor_reply},
-]
+    ]
+
 
 def test_save_multiple_turns(db_conn, sample_document):
     # Create a session
@@ -56,6 +58,7 @@ def test_save_multiple_turns(db_conn, sample_document):
         expected_history.append({"role": "user", "content": user_message})
         expected_history.append({"role": "assistant", "content": tutor_reply})
     assert history == expected_history
+
 
 def test_load_history_empty(db_conn, sample_document):
     # Create a session

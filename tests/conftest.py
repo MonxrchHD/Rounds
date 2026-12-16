@@ -37,6 +37,7 @@ def sample_chunks(db_conn, sample_document):
     )
     return db_conn
 
+
 @pytest.fixture
 def sample_document(db_conn, test_title):
     document_id = db_conn.execute(

@@ -27,4 +27,3 @@ with get_connection() as conn:
 
 hit_rate, mrr = retrieval_metrics(ranks)
 print(f"\n{len(cases)} cases | hit rate @ {K}: {hit_rate:.2f} | MRR: {mrr:.3f}")
-  
