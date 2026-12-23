@@ -70,3 +70,10 @@ def test_load_history_empty(db_conn, sample_document):
         {"role": "user", "content": OPENING_MESSAGE},
         {"role": "assistant", "content": FIRST_QUESTION},
     ]
+
+
+def test_save_turn_returns_reply_index(db_conn, sample_document):
+    session_id = create_session(db_conn, sample_document, FIRST_QUESTION)
+
+    assert save_turn(db_conn, session_id, "First answer", "First reply") == 3
+    assert save_turn(db_conn, session_id, "Second answer", "Second reply") == 5

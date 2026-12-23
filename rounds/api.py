@@ -1,3 +1,4 @@
+import time
 from contextlib import asynccontextmanager
 
 import anthropic
@@ -7,6 +8,7 @@ from pydantic import BaseModel
 
 from rounds.db import get_connection
 from rounds.embedding import load_model
+from rounds.events import save_event
 from rounds.sessions import create_session, load_history, save_turn
 from rounds.tutor import tutor_turn
 
@@ -64,14 +66,20 @@ def turn(session_id: int, request: TutorRequest):
         history = load_history(conn, session_id)
         if not history:
             raise HTTPException(status_code=404, detail="Session not found")
-        reply, results = tutor_turn(
+
+        start = time.perf_counter()
+        reply, results, usage = tutor_turn(
             request.user_message,
             history,
             conn,
             resources["embedding_model"],
             resources["client"],
         )
-        save_turn(conn, session_id, request.user_message, reply)
+        latency_ms = int((time.perf_counter() - start) * 1000)
+
+        reply_index = save_turn(conn, session_id, request.user_message, reply)
+        save_event(conn, session_id, reply_index, latency_ms, usage, results)
+
     pages = [
         SourcePages(start_page=start_page, end_page=end_page)
         for _chunk_id, _content, start_page, end_page, _title, _score in results

@@ -3,6 +3,7 @@ from pathlib import Path
 from rounds.search import hybrid_search
 
 MODEL = "claude-sonnet-5-5"
+PROMPT_VERSION = "v3"
 MAX_TOKENS = 1000
 OPENING_MESSAGE = "Start the session."
 SYSTEM_PROMPT_PATH = Path(__file__).parent / "prompts" / "tutor_system.md"
@@ -34,8 +35,8 @@ def extract_text(response):
 def tutor_turn(student_message, history, conn, embed_model, client):
     query = student_message + "\n\n" + history[-1]["content"]
     results = hybrid_search(conn, embed_model, query)
-    reply = generate_reply(student_message, history, results, client)
-    return reply, results
+    reply, usage = generate_reply(student_message, history, results, client)
+    return reply, results, usage
 
 
 def generate_reply(student_message, history, results, client):
@@ -46,7 +47,12 @@ def generate_reply(student_message, history, results, client):
         system=load_system_prompt(),
         messages=messages,
     )
-    return extract_text(response)
+    usage = {
+        "input_tokens": response.usage.input_tokens,
+        "output_tokens": response.usage.output_tokens,
+    }
+    text = extract_text(response)
+    return text, usage
 
 
 def build_messages(history, student_message, results):

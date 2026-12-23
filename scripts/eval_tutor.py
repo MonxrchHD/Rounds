@@ -49,7 +49,7 @@ with get_connection() as conn:
             question = student + "\n\n" + tutor
             result = hybrid_search(conn, embed_model, question)
             context = "search"
-        reply = generate_reply(student, history, result, client)
+        reply, _usage = generate_reply(student, history, result, client)
         pages = [
             (start_page, end_page)
             for _chunk_id, _content, start_page, end_page, _title, _score in result

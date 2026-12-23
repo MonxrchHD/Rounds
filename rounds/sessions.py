@@ -36,3 +36,4 @@ def save_turn(conn, session_id, user_message, tutor_reply):
         "UPDATE sessions SET updated_at = now() WHERE id = %s",
         (session_id,),
     )
+    return message_index + 1  # Return the index of the assistant's message

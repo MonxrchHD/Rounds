@@ -23,7 +23,7 @@ with get_connection() as conn:
             continue
         if text.lower() == "quit":
             break
-        reply, _result = tutor_turn(text, history, conn, embed_model, client)
+        reply, _result, _usage = tutor_turn(text, history, conn, embed_model, client)
         print("Bot: ", reply)
         history.append({"role": "user", "content": text})
         history.append({"role": "assistant", "content": reply})

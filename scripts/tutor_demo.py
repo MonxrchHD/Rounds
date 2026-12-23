@@ -30,7 +30,7 @@ history = [
 ]
 with get_connection() as conn:
     ## reply, results = tutor_turn(case["student_answer"], history, conn, embed_model, client)
-    reply, results = tutor_turn(
+    reply, results, _usage = tutor_turn(
         "I've been seeing flashes and a curtain over my vision since this morning. Is that a retinal detachment?",
         history,
         conn,

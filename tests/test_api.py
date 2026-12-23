@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from rounds import api
 from rounds.sessions import load_history
-from rounds.tutor import OPENING_MESSAGE
+from rounds.tutor import OPENING_MESSAGE, PROMPT_VERSION
 
 FIRST_QUESTION = "What is the earliest hallmark lesion of diabetic retinopathy?"
 STUDENT_MESSAGE = "Microaneurysms, because the pericytes are lost."
@@ -23,7 +23,8 @@ def api_client(monkeypatch, db_conn):
             (1, "Fake content 1", 1, 2, "Fake title 1", 0.9),
             (2, "Fake content 2", 3, 4, "Fake title 2", 0.8),
         ]
-        return reply, results
+        usage = {"input_tokens": 100, "output_tokens": 20}
+        return reply, results, usage
 
     monkeypatch.setattr(api, "tutor_turn", fake_tutor_turn)
     return TestClient(api.app)
@@ -66,3 +67,23 @@ def test_start_session_and_add_turn(api_client, sample_document, db_conn):
         {"role": "user", "content": STUDENT_MESSAGE},
         {"role": "assistant", "content": f"Fake reply to: {STUDENT_MESSAGE}"},
     ]
+    events = db_conn.execute(
+        "SELECT id, message_index, latency_ms, prompt_version, input_tokens, output_tokens "
+        "FROM events WHERE session_id = %s",
+        (session_id,),
+    ).fetchall()
+    assert len(events) == 1
+
+    event_id, message_index, latency_ms, prompt_version, input_tokens, output_tokens = (
+        events[0]
+    )
+    assert message_index == 3
+    assert latency_ms >= 0
+    assert prompt_version == PROMPT_VERSION
+    assert (input_tokens, output_tokens) == (100, 20)
+
+    ranks = db_conn.execute(
+        "SELECT rank FROM event_chunks WHERE event_id = %s ORDER BY rank",
+        (event_id,),
+    ).fetchall()
+    assert ranks == [(1,), (2,)]
