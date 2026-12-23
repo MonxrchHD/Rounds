@@ -44,3 +44,28 @@ CREATE TABLE IF NOT EXISTS messages (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (session_id, message_index)
 );
+
+CREATE TABLE IF NOT EXISTS events (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    session_id BIGINT NOT NULL REFERENCES sessions (id) ON DELETE CASCADE,
+    message_index INTEGER NOT NULL,
+    latency_ms INTEGER NOT NULL,
+    prompt_version TEXT NOT NULL,
+    model_version TEXT NOT NULL,
+    input_tokens INTEGER NOT NULL,
+    output_tokens INTEGER NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (session_id, message_index)
+);
+
+CREATE TABLE IF NOT EXISTS event_chunks (
+    event_id BIGINT NOT NULL REFERENCES events (id) ON DELETE CASCADE,
+    rank INTEGER NOT NULL,
+    start_page_number INTEGER,
+    end_page_number INTEGER,
+    score REAL NOT NULL,
+    chunk_id BIGINT NOT NULL,
+    PRIMARY KEY (event_id, rank)
+);
+
+
