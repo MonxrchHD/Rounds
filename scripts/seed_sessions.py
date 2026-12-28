@@ -1,9 +1,11 @@
 import json
+import os
 
 import httpx
 
 API_URL = "http://127.0.0.1:8000"
 CASES_PATH = "evals/golden_cases.json"
+SEED_PATH = "evals/seed_sessions.json"
 DOCUMENT_ID = 1
 FOLLOW_UP = "I'm not sure about the next part. Can you give me a hint?"
 
@@ -12,7 +14,7 @@ def main():
     with open(CASES_PATH, encoding="utf-8") as f:
         cases = json.load(f)["cases"]
 
-    session_ids = []
+    seeded = []
     with httpx.Client(base_url=API_URL, timeout=120) as client:
         for case in cases:
             response = client.post(
@@ -21,7 +23,6 @@ def main():
             )
             response.raise_for_status()
             session_id = response.json()["session_id"]
-            session_ids.append(session_id)
 
             for message in (case["student_answer"], FOLLOW_UP):
                 turn = client.post(
@@ -29,13 +30,18 @@ def main():
                 )
                 turn.raise_for_status()
 
+            seeded.append({"case_id": case["id"], "session_id": session_id})
             print(f"{case['id']:<10} session {session_id}: 2 turns")
 
-    with open("evals/seed_sessions.json", "w", encoding="utf-8") as f:
-        json.dump({"session_ids": session_ids}, f, indent=2)
-    print(f"Saved {len(session_ids)} session ids to evals/seed_sessions.json")
+    existing = []
+    if os.path.exists(SEED_PATH):
+        with open(SEED_PATH, encoding="utf-8") as f:
+            existing = json.load(f)["sessions"]
+
+    with open(SEED_PATH, "w", encoding="utf-8") as f:
+        json.dump({"sessions": existing + seeded}, f, indent=2)
+    print(f"Saved {len(seeded)} sessions to {SEED_PATH}")
 
 
 if __name__ == "__main__":
     main()
-    
