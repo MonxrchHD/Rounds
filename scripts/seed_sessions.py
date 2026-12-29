@@ -19,7 +19,10 @@ def main():
         for case in cases:
             response = client.post(
                 "/sessions",
-                json={"document_id": DOCUMENT_ID, "tutor_first_question": case["tutor_question"]},
+                json={
+                    "document_id": DOCUMENT_ID,
+                    "tutor_first_question": case["tutor_question"],
+                },
             )
             response.raise_for_status()
             session_id = response.json()["session_id"]

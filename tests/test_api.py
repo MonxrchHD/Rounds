@@ -88,12 +88,69 @@ def test_start_session_and_add_turn(api_client, sample_document, db_conn):
     ).fetchall()
     assert ranks == [(1,), (2,)]
 
+
 def test_allowed_site_gets_cors_headers(api_client):
-    response = api_client.get("/sessions", headers ={"Origin": "http://localhost:5173"})
+    response = api_client.post(
+        "/sessions/9999999/turns",
+        json={"user_message": "Hello"},
+        headers={"Origin": "http://localhost:5173"},
+    )
     assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
     print(response.status_code)
 
-    
+
 def test_other_sites_gets_no_cors_headers(api_client):
-    response = api_client.get("/sessions", headers={"Origin": "http://example.com"})
+    response = api_client.post(
+        "/sessions/9999999/turns",
+        json={"user_message": "Hello"},
+        headers={"Origin": "http://example.com"},
+    )
     assert "access-control-allow-origin" not in response.headers
+
+
+def test_new_session_messages_start_with_opening_pair(api_client, sample_document):
+    response = api_client.post(
+        "/sessions",
+        json={"document_id": sample_document, "tutor_first_question": FIRST_QUESTION},
+    )
+    assert response.status_code == 200
+    session_id = response.json()["session_id"]
+    assert isinstance(session_id, int)
+    response = api_client.get(f"/sessions/{session_id}/messages")
+    assert response.status_code == 200
+    messages = response.json()["messages"]
+    assert messages == [
+        {"role": "user", "content": OPENING_MESSAGE},
+        {"role": "assistant", "content": FIRST_QUESTION},
+    ]
+
+
+def test_get_messages_for_nonexistent_session(api_client):
+    response = api_client.get("/sessions/9999999/messages")
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Session not found"
+
+
+def test_messages_include_turn_after_opening_pair(api_client, sample_document):
+    response = api_client.post(
+        "/sessions",
+        json={"document_id": sample_document, "tutor_first_question": FIRST_QUESTION},
+    )
+    assert response.status_code == 200
+    session_id = response.json()["session_id"]
+    assert isinstance(session_id, int)
+
+    response = api_client.post(
+        f"/sessions/{session_id}/turns", json={"user_message": STUDENT_MESSAGE}
+    )
+    assert response.status_code == 200
+
+    response = api_client.get(f"/sessions/{session_id}/messages")
+    assert response.status_code == 200
+    messages = response.json()["messages"]
+    assert messages == [
+        {"role": "user", "content": OPENING_MESSAGE},
+        {"role": "assistant", "content": FIRST_QUESTION},
+        {"role": "user", "content": STUDENT_MESSAGE},
+        {"role": "assistant", "content": f"Fake reply to: {STUDENT_MESSAGE}"},
+    ]

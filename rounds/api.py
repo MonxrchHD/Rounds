@@ -1,10 +1,11 @@
 import time
 from contextlib import asynccontextmanager
-from fastapi.middleware.cors import CORSMiddleware
+from typing import Literal
 
 import anthropic
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from rounds.db import get_connection
@@ -35,6 +36,15 @@ class SourcePages(BaseModel):
 class TutorResponse(BaseModel):
     reply: str
     pages: list[SourcePages]
+
+
+class Message(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class MessagesResponse(BaseModel):
+    messages: list[Message]
 
 
 resources = {}
@@ -98,3 +108,15 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+
+@app.get("/sessions/{session_id}/messages", response_model=MessagesResponse)
+def get_messages(session_id: int):
+    with get_connection() as conn:
+        history = load_history(conn, session_id)
+        if not history:
+            raise HTTPException(status_code=404, detail="Session not found")
+    messages = [
+        Message(role=entry["role"], content=entry["content"]) for entry in history
+    ]
+    return MessagesResponse(messages=messages)
