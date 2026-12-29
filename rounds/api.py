@@ -1,5 +1,6 @@
 import time
 from contextlib import asynccontextmanager
+from fastapi.middleware.cors import CORSMiddleware
 
 import anthropic
 from dotenv import load_dotenv
@@ -85,3 +86,15 @@ def turn(session_id: int, request: TutorRequest):
         for _chunk_id, _content, start_page, end_page, _title, _score in results
     ]
     return TutorResponse(reply=reply, pages=pages)
+
+
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)

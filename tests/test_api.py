@@ -87,3 +87,13 @@ def test_start_session_and_add_turn(api_client, sample_document, db_conn):
         (event_id,),
     ).fetchall()
     assert ranks == [(1,), (2,)]
+
+def test_allowed_site_gets_cors_headers(api_client):
+    response = api_client.get("/sessions", headers ={"Origin": "http://localhost:5173"})
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+    print(response.status_code)
+
+    
+def test_other_sites_gets_no_cors_headers(api_client):
+    response = api_client.get("/sessions", headers={"Origin": "http://example.com"})
+    assert "access-control-allow-origin" not in response.headers
