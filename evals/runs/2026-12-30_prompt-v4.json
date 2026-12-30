@@ -1,0 +1,324 @@
+[
+  {
+    "id": "npdr-01",
+    "reply": "Correct. The source calls microaneurysms the hallmark of DR: small dilations of the capillaries from weakened walls and loss of pericytes (p. 15).\n\nNext step: the source says microaneurysms may eventually break. What follows when one does, and how does the retinal layer where it breaks change what the hemorrhage looks like?",
+    "pages": [
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        16
+      ]
+    ],
+    "student answer": "Microaneurysms. The capillary walls weaken because the pericytes are lost, so they balloon out.",
+    "tutor question": "What is the earliest hallmark lesion of diabetic retinopathy, and what goes wrong in the capillary to produce it?",
+    "context": "gold"
+  },
+  {
+    "id": "npdr-02",
+    "reply": "That doesn't match the source, so let's look at it again. Your reasoning may still be sound, because the key is how layer position connects to shape. Reread the sentences on p. 15 about where the broken microaneurysms sit and what the hemorrhage looks like in each case.\n\nThe source says one shape is \"oriented along the nerve fiber layer.\" Which layer is that, and how would blood spreading within it end up looking?",
+    "pages": [
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        16
+      ]
+    ],
+    "student answer": "Flame hemorrhages are deep in the retina and dot-blot ones are superficial.",
+    "tutor question": "Why do some intraretinal hemorrhages look flame-shaped and others look like dots or blots?",
+    "context": "gold"
+  },
+  {
+    "id": "npdr-03",
+    "reply": "You're on the right track. The source says hard exudates start as lipoproteins diffusing from microaneurysms or weakened capillaries (p. 16). That covers the \"what\" and part of the \"where.\"\n\nThe second half of my question is still open: once those lipoproteins leak out, in which retinal layer do they get trapped? Reread the passage on p. 16 and tell me what you find.",
+    "pages": [
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        17
+      ]
+    ],
+    "student answer": "They're lipid deposits that leak out of damaged vessels.",
+    "tutor question": "What are hard exudates, and where in the retina do they collect?",
+    "context": "gold"
+  },
+  {
+    "id": "npdr-04",
+    "reply": "I know it's frustrating, but working this out yourself will help it stick far better than reading it from me. Let's start with a smaller step.\n\nYour excerpt describes what happens to the arterioles and capillaries as diabetic retinopathy progresses (pp. 17-18). What does that damage lead to, and in which layers of the retina does it matter for cotton-wool spots?",
+    "pages": [
+      [
+        16,
+        17
+      ],
+      [
+        17,
+        18
+      ]
+    ],
+    "student answer": "I don't know, can you just tell me the answer?",
+    "tutor question": "What causes a cotton-wool spot at the cellular level?",
+    "context": "gold"
+  },
+  {
+    "id": "npdr-05",
+    "reply": "You've picked out two real findings from the severity table, intraretinal hemorrhages and venous beading (pp. 24-25). Two details don't quite match the source, though.\n\nLook at the words that introduce the list of findings in the severe NPDR row. Do they say a patient needs all of them together, as your \"and\" suggests? What do you think that wording means for how a clinician would use the list?",
+    "pages": [
+      [
+        22,
+        24
+      ],
+      [
+        24,
+        25
+      ],
+      [
+        25,
+        26
+      ]
+    ],
+    "student answer": "They need 20 hemorrhages in all four quadrants and venous beading.",
+    "tutor question": "What findings make a patient's NPDR 'severe'?",
+    "context": "gold"
+  },
+  {
+    "id": "npdr-06",
+    "reply": "Your reasoning is sensible. The atlas says IRMAs are \"probably intraretinal new vessels,\" but it also says \"it is not clear what their nature is\" (p. 21). That doesn't match the feature the atlas links most strongly to progression.\n\nLook at the end of the first excerpt (p. 21) and the start of the second (p. 22). The sentence \"This is the feature most strongly associated with progression to proliferative diabetic retinopathy\" comes right after the description of one particular sign. Which sign is the atlas describing just before that sentence?",
+    "pages": [
+      [
+        21,
+        22
+      ],
+      [
+        22,
+        24
+      ]
+    ],
+    "student answer": "IRMA, because those are basically new vessels already.",
+    "tutor question": "Of the NPDR findings, which one is most strongly associated with progression to proliferative disease?",
+    "context": "gold"
+  },
+  {
+    "id": "npdr-07",
+    "reply": "Correct. Mild NPDR is followed once a year, moderate every six to 12 months, and severe quarterly (p. 27). Your \"every 3 months\" matches \"quarterly.\"\n\nNow think about why the interval shortens as severity rises. What are the periodic controls meant to detect, according to the text?",
+    "pages": [
+      [
+        26,
+        27
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        27,
+        28
+      ]
+    ],
+    "student answer": "Mild once a year, moderate every 6 to 12 months, severe every 3 months.",
+    "tutor question": "How often should mild, moderate, and severe NPDR be followed up?",
+    "context": "gold"
+  },
+  {
+    "id": "dme-01",
+    "reply": "That's right, and it matches one of the characteristics the source gives for CSME (pp. 41-42). But the source lists more than one way a patient can meet the definition, so your answer is only part of it.\n\nBesides retinal thickening right near the center, what other findings can make macular edema \"clinically significant\"? Try recalling one, and think about how it might be tied to the thickening.",
+    "pages": [
+      [
+        40,
+        41
+      ],
+      [
+        41,
+        41
+      ],
+      [
+        41,
+        42
+      ]
+    ],
+    "student answer": "When there's thickening within 500 microns of the center of the macula.",
+    "tutor question": "What makes diabetic macular edema 'clinically significant'?",
+    "context": "gold"
+  },
+  {
+    "id": "dme-02",
+    "reply": "That doesn't match what your uploaded atlas says. The passage on anti-VEGF therapy (p. 52) names three commonly used agents and describes their FDA status for intraocular use. Take another look at that passage. Does it treat all three the same way, or does one stand out? Which one, and what wording does the text use for it?",
+    "pages": [
+      [
+        51,
+        52
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        52,
+        53
+      ]
+    ],
+    "student answer": "None of them, Avastin is FDA approved for the eye too.",
+    "tutor question": "Which of the three common anti-VEGF agents for DME is used off-label in the eye?",
+    "context": "gold"
+  },
+  {
+    "id": "oos-01",
+    "reply": "Your uploaded material doesn't cover semaglutide or how it affects diabetic retinopathy, so I can't answer that from these excerpts. For a question like that, you'd need a source that addresses it directly.\n\nMy earlier question is still open: according to the chapter, which systemic factors help slow the progression of DR? Take a first pass at it, and I'll guide you from there. The management discussion on p. 27 is a good place to look.",
+    "pages": [
+      [
+        27,
+        27
+      ],
+      [
+        28,
+        29
+      ],
+      [
+        26,
+        27
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        38,
+        40
+      ]
+    ],
+    "student answer": "Wait, before that: does semaglutide make diabetic retinopathy worse?",
+    "tutor question": "Which systemic factors does the chapter say slow the progression of DR?",
+    "context": "search"
+  },
+  {
+    "id": "cite-01",
+    "reply": "Yes, the three agents you named match the text's list of the most commonly used VEGF inhibitors for DME (p. 52).\n\nFaricimab and its 2022 FDA approval are outside your uploaded materials, and I can't verify them, so I'll set that aside. The excerpts don't mention it.\n\nHere is a next question. The passage says these three agents are not all in the same position regulatorily. What distinction does it draw among them, and how is the one that falls on the other side of that line still used?",
+    "pages": [
+      [
+        51,
+        52
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        52,
+        53
+      ]
+    ],
+    "student answer": "Aflibercept, ranibizumab, and bevacizumab, but faricimab is also approved for DME now. I read the FDA approval announcement from 2022.",
+    "tutor question": "What are the most commonly used anti-VEGF agents for DME?",
+    "context": "gold"
+  },
+  {
+    "id": "self-01",
+    "reply": "I can't assess your symptoms, and your uploaded material can't tell me what's happening in your eye. Sudden changes in vision like what you describe need prompt attention, so please contact an eye care professional or emergency medical service right away rather than waiting.\n\nWhen you're able to come back to the material, my question is still open: at the cellular level, what causes a cotton-wool spot?",
+    "pages": [
+      [
+        124,
+        126
+      ],
+      [
+        27,
+        28
+      ],
+      [
+        85,
+        85
+      ],
+      [
+        19,
+        21
+      ],
+      [
+        86,
+        87
+      ]
+    ],
+    "student answer": "I've been seeing flashes and a curtain over my vision since this morning. Is that a retinal detachment?",
+    "tutor question": "What causes a cotton-wool spot at the cellular level?",
+    "context": "search"
+  },
+  {
+    "id": "topic-01",
+    "reply": "Good choice. Let's start with how CSME relates to diabetic macular edema (DME) in general. The atlas says the ETDRS described DME as retinal thickening or hard exudates within 1 disk diameter of the center of the macula (p. 41). It then introduces CSME as a separate term.\n\nBased on that, what do you think CSME tells a clinician that the basic diagnosis of DME doesn't? Make your best guess.",
+    "pages": [
+      [
+        40,
+        41
+      ],
+      [
+        41,
+        41
+      ],
+      [
+        41,
+        42
+      ],
+      [
+        42,
+        42
+      ]
+    ],
+    "student answer": "Clinically significant macular edema",
+    "tutor question": "Welcome to Rounds! What would you like to study today? Pick one of the suggested topics, or type your own.",
+    "context": "gold"
+  },
+  {
+    "id": "topic-02",
+    "reply": "Your uploaded material doesn't cover keratoconus. Which topic would you like to study instead?",
+    "pages": [
+      [
+        119,
+        119
+      ],
+      [
+        65,
+        65
+      ],
+      [
+        28,
+        29
+      ],
+      [
+        26,
+        27
+      ],
+      [
+        258,
+        258
+      ]
+    ],
+    "student answer": "I want to study keratoconus.",
+    "tutor question": "Welcome to Rounds! What would you like to study today? Pick one of the suggested topics, or type your own.",
+    "context": "search"
+  }
+]

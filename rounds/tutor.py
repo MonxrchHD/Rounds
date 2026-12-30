@@ -3,9 +3,22 @@ from pathlib import Path
 from rounds.search import hybrid_search
 
 MODEL = "claude-sonnet-5-5"
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 MAX_TOKENS = 1000
 OPENING_MESSAGE = "Start the session."
+# tutor_turn searches with the previous tutor message as well as the student's,
+# so changing this text or a topic below changes which pages the first turn finds.
+WELCOME_MESSAGE = (
+    "Welcome to Rounds! What would you like to study today? "
+    "Pick one of the suggested topics, or type your own."
+)
+SUGGESTED_TOPICS = [
+    "Microaneurysms and retinal hemorrhages",
+    "Classification of NPDR severity",
+    "Management and follow-up of NPDR",
+    "Clinically significant macular edema",
+    "Laser and anti-VEGF treatment for DME",
+]
 SYSTEM_PROMPT_PATH = Path(__file__).parent / "prompts" / "tutor_system.md"
 
 
@@ -64,6 +77,3 @@ def build_messages(history, student_message, results):
     )
     new_messages = {"role": "user", "content": content}
     return history + [new_messages]
-
-
-

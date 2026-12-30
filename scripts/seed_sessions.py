@@ -1,7 +1,12 @@
 import json
 import os
 
+
 import httpx
+
+
+from rounds.db import get_connection
+from rounds.sessions import create_session
 
 API_URL = "http://127.0.0.1:8000"
 CASES_PATH = "evals/golden_cases.json"
@@ -17,15 +22,9 @@ def main():
     seeded = []
     with httpx.Client(base_url=API_URL, timeout=120) as client:
         for case in cases:
-            response = client.post(
-                "/sessions",
-                json={
-                    "document_id": DOCUMENT_ID,
-                    "tutor_first_question": case["tutor_question"],
-                },
-            )
-            response.raise_for_status()
-            session_id = response.json()["session_id"]
+            # Commit each session before its turns, so the API can see it.
+            with get_connection() as conn:
+                session_id = create_session(conn, DOCUMENT_ID, case["tutor_question"])
 
             for message in (case["student_answer"], FOLLOW_UP):
                 turn = client.post(
