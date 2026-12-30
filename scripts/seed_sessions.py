@@ -1,9 +1,7 @@
 import json
 import os
 
-
 import httpx
-
 
 from rounds.db import get_connection
 from rounds.sessions import create_session

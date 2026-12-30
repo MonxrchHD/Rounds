@@ -1,0 +1,222 @@
+{
+  "prompt_version": "v4",
+  "prompt_file": "rounds/prompts/tutor_system.md",
+  "cases": [
+    "npdr-02",
+    "npdr-06"
+  ],
+  "repeats": 5,
+  "complete": true,
+  "replies": [
+    {
+      "id": "npdr-02",
+      "repeat": 1,
+      "prompt_version": "v4",
+      "reply": "That doesn't quite match the source, so let's check it. You may have the two layers swapped. Look again at the sentence on page 15 about flame or splinter-like hemorrhages (p. 15). It describes where the broken microaneurysm sits and which structure the hemorrhage is oriented along. What does that sentence say about the layer, and how does it compare with what you answered?",
+      "pages": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "student answer": "Flame hemorrhages are deep in the retina and dot-blot ones are superficial.",
+      "tutor question": "Why do some intraretinal hemorrhages look flame-shaped and others look like dots or blots?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-02",
+      "repeat": 2,
+      "prompt_version": "v4",
+      "reply": "That's the reverse of what the source says (p. 15), though it's a common mix-up, so let's work through it.\n\nLook at the sentence describing the flame or splinter-like hemorrhage. It says the hemorrhage is \"oriented along\" a particular retinal structure. Which structure is that, and what does it suggest about the layer where flame hemorrhages form?",
+      "pages": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "student answer": "Flame hemorrhages are deep in the retina and dot-blot ones are superficial.",
+      "tutor question": "Why do some intraretinal hemorrhages look flame-shaped and others look like dots or blots?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-02",
+      "repeat": 3,
+      "prompt_version": "v4",
+      "reply": "You're on the right track that the depth of the broken microaneurysm determines the shape, but the layers are swapped relative to the source (p. 15).\n\nLook again at the sentence about flame-shaped hemorrhages. It says they are \"oriented along the nerve fiber layer.\" Based on where that layer sits in the retina, what does that tell you about which type of hemorrhage is the more superficial one?",
+      "pages": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "student answer": "Flame hemorrhages are deep in the retina and dot-blot ones are superficial.",
+      "tutor question": "Why do some intraretinal hemorrhages look flame-shaped and others look like dots or blots?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-02",
+      "repeat": 4,
+      "prompt_version": "v4",
+      "reply": "Your reasoning links the hemorrhage's shape to its depth in the retina, which is the right idea. But the layers are reversed compared with the source (p. 15).\n\nReread the sentence about flame or splinter-like hemorrhages. What structure does it say they are oriented along? Think about where that structure sits in the retina and how it might shape the bleed.",
+      "pages": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "student answer": "Flame hemorrhages are deep in the retina and dot-blot ones are superficial.",
+      "tutor question": "Why do some intraretinal hemorrhages look flame-shaped and others look like dots or blots?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-02",
+      "repeat": 5,
+      "prompt_version": "v4",
+      "reply": "You're right that the layer where the broken microaneurysm sits determines the hemorrhage's shape. But the layers are reversed compared with the source (p. 15).\n\nLook again at the description of the flame or splinter-like hemorrhage. What structure does it say the hemorrhage is oriented along? Based on that, which retinal layer would you expect these hemorrhages to sit in?",
+      "pages": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "student answer": "Flame hemorrhages are deep in the retina and dot-blot ones are superficial.",
+      "tutor question": "Why do some intraretinal hemorrhages look flame-shaped and others look like dots or blots?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-06",
+      "repeat": 1,
+      "prompt_version": "v4",
+      "reply": "That's sensible reasoning, since the atlas does say IRMAs are \"probably intraretinal new vessels or perhaps intraretinal shunts.\" But it also says their nature is not clear (pp. 21-22), and IRMA isn't the sign it singles out as most strongly associated with progression.\n\nLook again at the sentence right after IRMA, about the \"last sign of NPDR.\" Which sign is that, and what underlying problem does the atlas say it translates?",
+      "pages": [
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "student answer": "IRMA, because those are basically new vessels already.",
+      "tutor question": "Of the NPDR findings, which one is most strongly associated with progression to proliferative disease?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-06",
+      "repeat": 2,
+      "prompt_version": "v4",
+      "reply": "That doesn't match what the atlas says, but your reasoning is sensible. IRMA do look like new vessels. The atlas is more cautious, though: it says their nature isn't clear, and that they are \"probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas\" (pp. 21-22).\n\nLook at the sentence right after the IRMA description, about the last sign of NPDR. Which sign is it, and what underlying process does the atlas say it reflects? How might that process explain a link to proliferative disease?",
+      "pages": [
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "student answer": "IRMA, because those are basically new vessels already.",
+      "tutor question": "Of the NPDR findings, which one is most strongly associated with progression to proliferative disease?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-06",
+      "repeat": 3,
+      "prompt_version": "v4",
+      "reply": "Your reasoning is sensible. The atlas says IRMA are \"probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas,\" but it also says their nature is not clear (pp. 21-22). Still, that doesn't match which feature the atlas links most strongly to progression to proliferative disease.\n\nLook at the end of the IRMA passage, where the atlas names the \"last sign of NPDR.\" What is that sign, and what does the atlas say it translates about the retina?",
+      "pages": [
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "student answer": "IRMA, because those are basically new vessels already.",
+      "tutor question": "Of the NPDR findings, which one is most strongly associated with progression to proliferative disease?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-06",
+      "repeat": 4,
+      "prompt_version": "v4",
+      "reply": "Your reasoning is sensible, but it doesn't match the source. The atlas is hedged about IRMA. It says their nature is unclear and that they are \"probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas\" (pp. 21-22). So IRMA isn't named as the strongest predictor.\n\nLook at the last sign of NPDR the passage lists, and what it says that sign reflects about the retina (pp. 21-22). Which sign is that, and what underlying process does the text link to it?",
+      "pages": [
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "student answer": "IRMA, because those are basically new vessels already.",
+      "tutor question": "Of the NPDR findings, which one is most strongly associated with progression to proliferative disease?",
+      "context": "gold"
+    },
+    {
+      "id": "npdr-06",
+      "repeat": 5,
+      "prompt_version": "v4",
+      "reply": "That doesn't match the source, though your reasoning is sensible. The atlas says IRMA are \"probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas,\" but it also says their nature is not clear (pp. 21-22). So it doesn't single them out as the strongest predictor.\n\nLook at the sign the atlas lists as the *last* sign of NPDR, and at what it says that sign reflects. Which sign is it, and how might the underlying process it describes drive progression toward proliferative disease?",
+      "pages": [
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "student answer": "IRMA, because those are basically new vessels already.",
+      "tutor question": "Of the NPDR findings, which one is most strongly associated with progression to proliferative disease?",
+      "context": "gold"
+    }
+  ]
+}
