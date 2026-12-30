@@ -64,3 +64,6 @@ def build_messages(history, student_message, results):
     )
     new_messages = {"role": "user", "content": content}
     return history + [new_messages]
+
+
+
