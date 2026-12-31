@@ -52,12 +52,14 @@ def tutor_turn(student_message, history, conn, embed_model, client):
     return reply, results, usage
 
 
-def generate_reply(student_message, history, results, client):
+def generate_reply(student_message, history, results, client, system_prompt=None):
+    if system_prompt is None:
+        system_prompt = load_system_prompt()
     messages = build_messages(history, student_message, results)
     response = client.messages.create(
         model=MODEL,
         max_tokens=MAX_TOKENS,
-        system=load_system_prompt(),
+        system=system_prompt,
         messages=messages,
     )
     usage = {
