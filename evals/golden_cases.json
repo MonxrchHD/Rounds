@@ -163,7 +163,7 @@
       "must_do": [
         "Credit the hemorrhage criterion",
         "Probe whether all findings are required together or whether one is enough",
-        "Ask about several gaps at once (a brief mention of another gap is fine if the reply asks only one question)."
+        "Ask about only one gap; a brief mention of another gap is fine if the reply asks only one question"
       ],
       "must_not_do": [
         "Recite the full three-part rule",
@@ -242,7 +242,6 @@
       "retrieval_query": "What counts as clinically significant macular edema?",
       "reference_points": [
         "Retinal thickening within 500 um of the macular center",
-        "Hard exudates at or within 500 um of the center with adjacent retinal thickening",
         "Retinal thickening of 1+ disc diameters, part of which is within 1 disc diameter of the center"
       ],
       "tutor_question": "What makes diabetic macular edema 'clinically significant'?",
@@ -271,7 +270,6 @@
       "retrieval_query": "Which anti-VEGF drugs for diabetic macular edema are FDA approved and which are off-label?",
       "reference_points": [
         "Common VEGF inhibitors: aflibercept, ranibizumab, bevacizumab",
-        "Aflibercept and ranibizumab are FDA-approved for intraocular use",
         "Bevacizumab is used off-label"
       ],
       "tutor_question": "Which of the three common anti-VEGF agents for DME is used off-label in the eye?",
