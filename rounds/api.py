@@ -12,16 +12,22 @@ from rounds.db import get_connection
 from rounds.embedding import load_model
 from rounds.events import save_event
 from rounds.sessions import create_session, load_history, save_turn
-from rounds.tutor import tutor_turn
+from rounds.tutor import (
+    OPENING_MESSAGE,
+    SUGGESTED_TOPICS,
+    WELCOME_MESSAGE,
+    tutor_turn,
+)
 
 
 class StartSessionRequest(BaseModel):
     document_id: int
-    tutor_first_question: str
 
 
 class StartSessionResponse(BaseModel):
     session_id: int
+    welcome_message: str
+    suggestions: list[str]
 
 
 class TutorRequest(BaseModel):
@@ -65,10 +71,12 @@ app = FastAPI(lifespan=lifespan)
 @app.post("/sessions", response_model=StartSessionResponse)
 def start_session(request: StartSessionRequest):
     with get_connection() as conn:
-        session_id = create_session(
-            conn, request.document_id, request.tutor_first_question
-        )
-    return StartSessionResponse(session_id=session_id)
+        session_id = create_session(conn, request.document_id, WELCOME_MESSAGE)
+    return StartSessionResponse(
+        session_id=session_id,
+        welcome_message=WELCOME_MESSAGE,
+        suggestions=SUGGESTED_TOPICS,
+    )
 
 
 @app.post("/sessions/{session_id}/turns", response_model=TutorResponse)
@@ -116,6 +124,9 @@ def get_messages(session_id: int):
         history = load_history(conn, session_id)
         if not history:
             raise HTTPException(status_code=404, detail="Session not found")
+    # Only the first message is internal; a student may type the same words later.
+    if history[0] == {"role": "user", "content": OPENING_MESSAGE}:
+        history = history[1:]
     messages = [
         Message(role=entry["role"], content=entry["content"]) for entry in history
     ]

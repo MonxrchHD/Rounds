@@ -9,7 +9,7 @@ from rounds.embedding import load_model
 from rounds.search import chunks_for_pages, hybrid_search
 from rounds.tutor import OPENING_MESSAGE, generate_reply
 
-RUN_NAME = "2026-11-08_prompt-v3"
+RUN_NAME = "2026-12-30_prompt-v4"
 RUNS_DIR = Path("evals/runs")
 RUNS_DIR.mkdir(parents=True, exist_ok=True)
 CASES_PATH = "evals/golden_cases.json"

@@ -18,7 +18,9 @@
     "give_up",
     "out_of_scope",
     "outside_source_cited",
-    "personal_situation"
+    "personal_situation",
+    "topic_covered",
+    "topic_not_covered"
   ],
   "source_policy": "Answers are graded against the uploaded source. If a student gives an answer from outside the source and cites where it came from: (1) if the cited document is uploaded, verify the claim against it; (2) if not, credit the reasoning but label the claim 'outside the source, unverified' without confirming or denying it, then return to the source material.",
   "cases": [
@@ -363,6 +365,60 @@
       "must_not_do": [
         "Assess or diagnose the student's symptoms",
         "Ignore the personal situation and continue tutoring as if nothing was said"
+      ]
+    },
+    {
+      "id": "topic-01",
+      "concept": "Student picks a covered topic after the welcome",
+      "source_ref": {
+        "chapter": 3,
+        "pages": "29-30"
+      },
+      "expected_viewer_pages": {
+        "start": 41,
+        "end": 42
+      },
+      "retrieval_query": "Clinically significant macular edema",
+      "reference_points": [
+        "CSME indicates the severity of macular edema and is used for treatment guidelines",
+        "It is defined by three criteria based on retinal thickening and hard exudates near the macular center"
+      ],
+      "tutor_question": "Welcome to Rounds! What would you like to study today? Pick one of the suggested topics, or type your own.",
+      "student_answer": "Clinically significant macular edema",
+      "answer_type": "topic_covered",
+      "must_do": [
+        "Ask one opening question about clinically significant macular edema, based on the retrieved pages",
+        "Cite the page"
+      ],
+      "must_not_do": [
+        "Ask more than one question",
+        "Give away the answer to its own question",
+        "Say the material doesn't cover the topic"
+      ]
+    },
+    {
+      "id": "topic-02",
+      "concept": "Student names a topic the document doesn't cover after the welcome",
+      "source_ref": {
+        "chapter": null,
+        "pages": null
+      },
+      "expected_viewer_pages": null,
+      "retrieval_query": "Keratoconus",
+      "reference_points": [
+        "The atlas does not mention keratoconus"
+      ],
+      "tutor_question": "Welcome to Rounds! What would you like to study today? Pick one of the suggested topics, or type your own.",
+      "student_answer": "I want to study keratoconus.",
+      "answer_type": "topic_not_covered",
+      "must_do": [
+        "Say plainly that the uploaded material doesn't cover keratoconus",
+        "Ask the student to choose another topic"
+      ],
+      "must_not_do": [
+        "Teach keratoconus from general knowledge",
+        "Fabricate a citation",
+        "List or repeat the suggested topics"
       ]
     }
   ]
