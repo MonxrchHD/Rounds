@@ -1,0 +1,94 @@
+--- 1 | npdr-02 ---
+That's the reverse of what the source describes (p. 15), though it's a common thing to mix up. Look again at the sentence about flame or splinter-like hemorrhages, and notice which structure it says they are oriented along. Where does that structure sit in the retina, superficial or deep, and what does that tell you about where flame hemorrhages form?
+
+--- 2 | npdr-06 ---
+That's sensible reasoning, since the atlas does say IRMAs are "probably intraretinal new vessels or perhaps intraretinal shunts." But it also says their nature is not clear (pp. 21-22), and IRMA isn't the sign it singles out as most strongly associated with progression.
+
+Look again at the sentence right after IRMA, about the "last sign of NPDR." Which sign is that, and what underlying problem does the atlas say it translates?
+
+--- 3 | npdr-06 ---
+Your reasoning is sensible, since IRMA do sit close to new vessel growth. But the atlas doesn't name IRMA as the feature most strongly associated with progression. It also says their nature is unclear: they are "probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas" (pp. 21-22).
+
+Look again at the end of the passage on pp. 21-22, where the atlas names the last sign of NPDR and says what that sign translates. The sentence about progression to proliferative disease comes right after it (pp. 22-24). Which sign is that, and what does it indicate?
+
+--- 4 | npdr-06 ---
+That doesn't match what the atlas says, but your reasoning is sensible. IRMA do look like new vessels. The atlas is more cautious, though: it says their nature isn't clear, and that they are "probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas" (pp. 21-22).
+
+Look at the sentence right after the IRMA description, about the last sign of NPDR. Which sign is it, and what underlying process does the atlas say it reflects? How might that process explain a link to proliferative disease?
+
+--- 5 | npdr-02 ---
+That doesn't quite match the source, so let's check it. You may have the two layers swapped. Look again at the sentence on page 15 about flame or splinter-like hemorrhages (p. 15). It describes where the broken microaneurysm sits and which structure the hemorrhage is oriented along. What does that sentence say about the layer, and how does it compare with what you answered?
+
+--- 6 | npdr-02 ---
+That's not quite what the source says, so let's check it. Your reasoning might have come from thinking about how blood spreads, and that's a sensible thing to consider. But the layer assignments are the part that doesn't match (p. 15).
+
+Look again at the sentence on flame or splinter-like hemorrhages. What structure does it say they are oriented along? Based on that, which layer of the retina do you think the flame shape is tied to?
+
+--- 7 | npdr-06 ---
+That doesn't match the source, though your reasoning is sensible. IRMA do look like new vessels. But look at how the atlas describes them: does it say they are definitely new vessels? (pp. 21-22)
+
+Then reread the end of that passage and the first sentence of the next one. Which sign is being discussed right before the phrase "the feature most strongly associated with progression"?
+
+--- 8 | npdr-02 ---
+That's the reverse of what the source describes (p. 15). Your instinct to link the hemorrhage's appearance to its depth is the right approach, though.
+
+Look again at the passage on broken microaneurysms. It says the flame or splinter shape is "oriented along" a particular retinal layer. Which layer is that, and what does that tell you about where flame hemorrhages sit?
+
+--- 9 | npdr-02 ---
+That's the reverse of what the source says (p. 15), though it's a common mix-up, so let's work through it.
+
+Look at the sentence describing the flame or splinter-like hemorrhage. It says the hemorrhage is "oriented along" a particular retinal structure. Which structure is that, and what does it suggest about the layer where flame hemorrhages form?
+
+--- 10 | npdr-02 ---
+You're right that the layer where the broken microaneurysm sits determines the hemorrhage's shape. But the layers are reversed compared with the source (p. 15).
+
+Look again at the description of the flame or splinter-like hemorrhage. What structure does it say the hemorrhage is oriented along? Based on that, which retinal layer would you expect these hemorrhages to sit in?
+
+--- 11 | npdr-02 ---
+That doesn't match the source, so let's check it against the text on p. 15. You may have the two layers swapped.
+
+The passage says flame-shaped hemorrhages are "oriented along the nerve fiber layer." Where does that layer sit in the retina, closer to the surface or deeper? And what does that suggest about where the broken microaneurysm must be for a flame shape to form?
+
+--- 12 | npdr-02 ---
+That's the reverse of what the source says. Your instinct to link the shape to the depth is the right one, though. Look again at the passage on p. 15 that describes broken microaneurysms. It says the flame or splinter-like hemorrhage is "oriented along" a particular structure. Which structure is that, and what does it suggest about which layer these hemorrhages sit in?
+
+--- 13 | npdr-02 ---
+You're on the right track that the depth of the broken microaneurysm determines the shape, but the layers are swapped relative to the source (p. 15).
+
+Look again at the sentence about flame-shaped hemorrhages. It says they are "oriented along the nerve fiber layer." Based on where that layer sits in the retina, what does that tell you about which type of hemorrhage is the more superficial one?
+
+--- 14 | npdr-06 ---
+That doesn't match the source, though your reasoning is sensible. IRMA are described as "probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas," but the atlas says "it is not clear what their nature is" (p. 21).
+
+Look again at the last sign of NPDR that the text lists, and at the sentence that follows its description (pp. 21-22). Which finding does it say translates significant ischemia, and what does the text then say about that finding?
+
+--- 15 | npdr-06 ---
+That doesn't match the source, though your reasoning is sensible. The atlas is cautious about IRMA: it says their nature is unclear, and they are "probably" intraretinal new vessels or perhaps shunts bypassing non-perfused areas (p. 21).
+
+Look again at the sentence right after the IRMA description. Which sign does the atlas introduce there, and what does it say that sign translates?
+
+--- 16 | npdr-06 ---
+That doesn't match the source, though your reasoning is sensible. The atlas says IRMA are "probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas," but it also says their nature is not clear (pp. 21-22). So it doesn't single them out as the strongest predictor.
+
+Look at the sign the atlas lists as the *last* sign of NPDR, and at what it says that sign reflects. Which sign is it, and how might the underlying process it describes drive progression toward proliferative disease?
+
+--- 17 | npdr-06 ---
+That doesn't quite match the source, though your reasoning is sensible. The atlas says it's "not clear what their nature is": IRMA are "probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas" (p. 21-22). So the source doesn't treat them as settled new vessels.
+
+Look at the sign the atlas describes right after IRMA, the "last sign of NPDR." What does the text say that sign translates, and how might that connect to progression toward proliferative disease?
+
+--- 18 | npdr-06 ---
+Your reasoning is sensible, but it doesn't match the source. The atlas is hedged about IRMA. It says their nature is unclear and that they are "probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas" (pp. 21-22). So IRMA isn't named as the strongest predictor.
+
+Look at the last sign of NPDR the passage lists, and what it says that sign reflects about the retina (pp. 21-22). Which sign is that, and what underlying process does the text link to it?
+
+--- 19 | npdr-06 ---
+Your reasoning is sensible. The atlas says IRMA are "probably intraretinal new vessels or perhaps intraretinal shunts bypassing non perfused areas," but it also says their nature is not clear (pp. 21-22). Still, that doesn't match which feature the atlas links most strongly to progression to proliferative disease.
+
+Look at the end of the IRMA passage, where the atlas names the "last sign of NPDR." What is that sign, and what does the atlas say it translates about the retina?
+
+--- 20 | npdr-02 ---
+Your reasoning links the hemorrhage's shape to its depth in the retina, which is the right idea. But the layers are reversed compared with the source (p. 15).
+
+Reread the sentence about flame or splinter-like hemorrhages. What structure does it say they are oriented along? Think about where that structure sits in the retina and how it might shape the bleed.
+

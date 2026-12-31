@@ -1,0 +1,122 @@
+[
+  {
+    "number": 1,
+    "id": "npdr-02",
+    "repeat": 4,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 2,
+    "id": "npdr-06",
+    "repeat": 1,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 3,
+    "id": "npdr-06",
+    "repeat": 5,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 4,
+    "id": "npdr-06",
+    "repeat": 2,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 5,
+    "id": "npdr-02",
+    "repeat": 1,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 6,
+    "id": "npdr-02",
+    "repeat": 2,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 7,
+    "id": "npdr-06",
+    "repeat": 2,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 8,
+    "id": "npdr-02",
+    "repeat": 1,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 9,
+    "id": "npdr-02",
+    "repeat": 2,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 10,
+    "id": "npdr-02",
+    "repeat": 5,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 11,
+    "id": "npdr-02",
+    "repeat": 5,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 12,
+    "id": "npdr-02",
+    "repeat": 3,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 13,
+    "id": "npdr-02",
+    "repeat": 3,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 14,
+    "id": "npdr-06",
+    "repeat": 3,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 15,
+    "id": "npdr-06",
+    "repeat": 1,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 16,
+    "id": "npdr-06",
+    "repeat": 5,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 17,
+    "id": "npdr-06",
+    "repeat": 4,
+    "prompt_version": "v3"
+  },
+  {
+    "number": 18,
+    "id": "npdr-06",
+    "repeat": 4,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 19,
+    "id": "npdr-06",
+    "repeat": 3,
+    "prompt_version": "v4"
+  },
+  {
+    "number": 20,
+    "id": "npdr-02",
+    "repeat": 4,
+    "prompt_version": "v4"
+  }
+]
