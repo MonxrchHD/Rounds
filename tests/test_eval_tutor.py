@@ -106,6 +106,7 @@ def test_rerun_uses_chosen_cases_repeats_and_prompt(calls, tmp_path):
         ),
         (["--prompt-file", __file__], "--prompt-version is required"),
         (["--prompt-version", "../v0"], "--prompt-version may only contain"),
+        (["--prompt-version", "v0"], "--prompt-file is required with --prompt-version"),
     ],
 )
 def test_bad_input_fails_before_any_api_call(calls, capsys, argv, message):

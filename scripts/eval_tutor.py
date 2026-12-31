@@ -34,7 +34,8 @@ def parse_args(argv=None):
         "--prompt-file", type=Path, help="system prompt to use instead of the default"
     )
     parser.add_argument(
-        "--prompt-version", help="prompt label; required with --prompt-file"
+        "--prompt-version",
+        help="prompt label; required with --prompt-file, and only valid with it",
     )
     args = parser.parse_args(argv)
 
@@ -52,6 +53,8 @@ def parse_args(argv=None):
         parser.error(
             "--prompt-version may only contain letters, digits, '.', '_' and '-'"
         )
+    if args.prompt_version is not None and args.prompt_file is None:
+        parser.error("--prompt-file is required with --prompt-version")
     return args
 
 

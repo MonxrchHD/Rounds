@@ -126,7 +126,7 @@ def test_client_cannot_set_first_question(api_client, sample_document):
     assert response.status_code == 200
     session_id = response.json()["session_id"]
 
-    response = api_client.get(f"/sessions/{session_id}/messages") 
+    response = api_client.get(f"/sessions/{session_id}/messages")
     assert response.status_code == 200
     assert response.json()["messages"] == [
         {"role": "assistant", "content": WELCOME_MESSAGE}
@@ -177,6 +177,7 @@ def test_messages_after_turn_hide_opening_message(api_client, sample_document):
         {"role": "user", "content": STUDENT_MESSAGE},
         {"role": "assistant", "content": f"Fake reply to: {STUDENT_MESSAGE}"},
     ]
+
 
 def test_student_typed_opening_words_still_shown(api_client, sample_document):
     response = api_client.post(
